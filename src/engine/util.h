@@ -34,17 +34,6 @@ struct Timer
     void render();
 };
 
-struct LineOfSight
-{
-    SDL_Renderer *renderer = nullptr;
-    SDL_FRect rect, dst;
-    Vector2D Position;
-    bool visible = false;
-    LineOfSight(SDL_Renderer *renderer, float x, float y, float width, float height);
-    void matchPosition(SDL_FRect matchRect);
-    void render(Vector2D Camera);
-};
-
 string capitalize(string s);
 
 string toUppercase(string s);

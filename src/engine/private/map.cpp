@@ -138,18 +138,55 @@ void Map::loadObjectGroup(XMLElement *child)
                 string name = propElem->Attribute("name");
                 string type = propElem->Attribute("type");
                 string value = propElem->Attribute("value");
-                if (type == "object")
-                {
-                    auto propObjIt = std::find_if(objectGroup.objects.begin(),
-                                                  objectGroup.objects.end(), [value](const auto &pair)
-                                                  { return pair.first == std::stoi(value); });
-                    if (propObjIt != objectGroup.objects.end())
-                        obj.properties.insert({name, propObjIt->second});
-                }
-                else
-                    obj.properties.insert({name, value});
+                loadProperty(&obj, name, type, value);
             }
         objectGroup.objects.insert({obj.id, obj});
+    }
+}
+
+void Map::loadProperty(Object *obj, string name, string type, string value)
+{
+    // if (type == "string")
+    // {
+    //     print(value);
+    //     obj->properties.emplace(name, value);
+    // }
+    // else if (type == "bool")
+    // {
+    //     bool boolean = (value == "True");
+    //     obj->properties.emplace(name, boolean);
+    // }
+    // else if (type == "int")
+    // {
+    //     int integer = std::stoi(value);
+    //     obj->properties.emplace(name, integer);
+    // }
+    // else if (type == "color")
+    // {
+    //     SDL_Color color = colors.hexToRgb(value);
+    //     obj->properties.emplace(name, color);
+    // }
+    // else if (type == "object")
+    // {
+    //     auto propObjIt = std::find_if(objectGroup.objects.begin(),
+    //                                     objectGroup.objects.end(), [value](const auto &pair)
+    //                                     { return pair.first == std::stoi(value); });
+    //     if (propObjIt != objectGroup.objects.end())
+    //         obj->properties.emplace(name, propObjIt->second);
+    // }
+    // // else
+    // //     obj->properties.emplace(name, value);
+}
+
+Map::Property Map::ObjectGroup::getProp(int objID, string propName) 
+{
+    try 
+    {
+        return objects.at(objID).properties.at(propName);
+    }
+    catch (std::exception &e)
+    {
+        return "";
     }
 }
 

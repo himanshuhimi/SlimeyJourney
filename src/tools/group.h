@@ -9,7 +9,6 @@ struct Player;
 template <typename T>
 struct Group
 {
-
     Sprites<T> sprites = {};
     Player *player = nullptr;
     Group(Player *player);

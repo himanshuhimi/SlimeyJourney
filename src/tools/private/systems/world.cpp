@@ -135,8 +135,13 @@ void World::MapGroup::loadObjects(Map *newMap)
         switch (spriteType)
         {
         case SpriteTypes::object:
-            objects.emplace_back(world->renderer, x, y, obj.id, obj.width, obj.height);
+        {
+            auto imgProp = newMap->objectGroup.getProp(obj.id, "image");
+            auto *strPtr = std::get_if<string>(&imgProp);
+            string imgSrc = (strPtr && !strPtr->empty()) ? *strPtr : "images/empty.png";
+            objects.emplace_back(world->renderer, x, y, obj.id, obj.width, obj.height, imgSrc);
             break;
+        }
         case SpriteTypes::spike:
             spikes.insert(make_unique<Spike>(
                 world->renderer,
